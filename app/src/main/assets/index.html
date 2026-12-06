@@ -46,7 +46,7 @@ nav b{display:block;font-size:1.25rem}
 svg.map{width:100%;height:210px;background:var(--bg);border-radius:14px;border:1px solid var(--line)}
 .hide{display:none}
 :root{--bg:#ecefe8;--card:#f8f9f4;--ink:#0f2228;--mute:#5d6f72;--line:#d3d9cd;--brand:#1b6b66;--brand2:#e08a55;--warn:#b5432a;--ok:#1b6b66;--sand:#e6dfcc}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1719;--card:#122427;--ink:#eaf1ec;--mute:#8aa3a2;--line:#1f3a3c;--brand:#6fd0c2;--brand2:#f0a070;--warn:#ff8a6b;--ok:#6fd0c2;--sand:#17302f}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1719;--card:#122427;--ink:#eaf1ec;--mute:#8aa3a2;--line:#1f3a3c;--brand:#6fd0c2;--brand2:#d8b27a;--warn:#ff8a6b;--ok:#6fd0c2;--sand:#17302f}}
 body{font-family:Figtree,"Segoe UI",system-ui,sans-serif;font-size:15.5px}
 h1,h2,h3,.big,.stat b{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
 main{padding-bottom:118px}
@@ -54,7 +54,7 @@ main{padding-bottom:118px}
 #app>h1::after{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--brand2);margin-left:.1em}
 h2{font-size:1.35rem;margin:26px 0 10px;letter-spacing:-.01em}
 .card{border:0;background:var(--card);border-radius:24px 24px 24px 6px;padding:18px}
-.hero{background:#123f43;color:#eaf1ec;border-radius:36px 36px 36px 8px;padding:22px 20px 20px;text-align:center}
+.hero{background:#0f3a34;color:#eaf1ec;border-radius:36px 36px 36px 8px;padding:22px 20px 20px;text-align:center}
 .hero p{margin:10px 0 0;font-size:.92rem;opacity:.85}
 .dial{display:block;width:100%;max-width:300px;margin:0 auto}
 .dialtxt{margin-top:-74px;position:relative}
@@ -76,6 +76,24 @@ nav button{color:var(--bg);opacity:.62;font-size:.74rem;border-radius:24px 24px 
 nav button[aria-current=true]{background:var(--brand2);color:#1d130c;opacity:1}
 nav b{display:flex;justify-content:center;font-size:0;margin-bottom:2px}
 select{background:var(--sand);color:var(--ink);border:0;border-radius:10px 10px 10px 3px;padding:5px 8px;margin-top:4px;font:inherit;font-size:.85rem;display:block}
+:root{--bg:#f4efe4;--card:#fcfaf4;--ink:#17231f;--mute:#69726b;--line:#e3dbc9;--brand:#0f3a34;--brand2:#b98a4e;--warn:#a5402b;--ok:#2f6b55;--sand:#eee6d4;--onb:#fcfaf4;--gold:#7a5424}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1512;--card:#101e1a;--ink:#efe9dc;--mute:#8fa096;--line:#1f342d;--brand:#d8b27a;--brand2:#9cc9b2;--warn:#ff8f73;--ok:#9cc9b2;--sand:#152722;--onb:#0a1512;--gold:#d8b27a}}
+body{font-size:15px}
+h2{font:600 .72rem/1.2 Figtree,"Segoe UI",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:30px 0 10px}
+#app>h1{font-weight:500;letter-spacing:-.02em}
+.card{border:1px solid var(--line);border-radius:20px 20px 20px 4px}
+.hero{box-shadow:inset 0 0 0 1px rgba(216,178,122,.3)}
+.big{font-weight:500;letter-spacing:-.02em}
+.btn{color:var(--onb);font-weight:600;border-radius:14px 14px 14px 4px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.alt{background:var(--brand2);color:#14231f}
+.pill{background:transparent;border:1px solid var(--brand2);color:var(--gold);font-weight:600}
+.bar{height:4px}.bar i{background:var(--brand2)}.bar i.over{background:var(--warn)}
+.tx{border-bottom:1px solid var(--line)}
+input,textarea,select{border:1px solid var(--line)}
+nav{background:#0f3a34;box-shadow:0 8px 24px rgba(10,21,18,.28)}
+nav button{color:#f3ede0}
+nav button[aria-current=true]{background:#d8b27a;color:#14231f}
 </style>
 </head>
 <body>
@@ -88,20 +106,22 @@ var fmt=function(n){return (n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleStri
 var KEY='lucas.v1';
 var CATS={Supermercado:/lider|jumbo|unimarc|tottus|santa isabel|supermerc/i,Combustible:/copec|shell|petrobras|bencina|combustible|enex/i,Suscripciones:/netflix|spotify|disney|hbo|youtube|apple|google one|prime/i,Comida:/uber eats|rappi|pedidosya|mcdonald|starbucks|restaur|cafe|caf\u00e9/i,Transporte:/uber|cabify|metro|bip|autopista|tag/i,Cuentas:/enel|aguas|vtr|movistar|entel|claro|wom|gas/i,Salud:/farmacia|cruz verde|salcobrand|ahumada|cl\u00ednica|clinica/i};
 var BUDGET={Supermercado:180000,Combustible:90000,Suscripciones:25000,Comida:70000,Transporte:30000,Cuentas:120000,Salud:30000,Otros:60000};
-var st={tx:[],fuel:[],goals:[{n:'Fondo de emergencia',t:600000,s:140000}],car:{kmpl:11,price:1280},tab:'home'};
+var st={tx:[],fuel:[],goals:[{n:'Fondo de emergencia',t:600000,s:window.Android?0:140000}],car:{kmpl:11,price:1280},tab:'home'};
 try{var s=localStorage.getItem(KEY);if(s)st=JSON.parse(s)}catch(e){}
-if(!st.tx.length){var d=new Date(Date.now()-864e5).toISOString();st.tx=[
-{a:1450000,m:'Sueldo',c:'Ingreso',d:d,inc:1},{a:42990,m:'Jumbo',c:'Supermercado',d:d},{a:35000,m:'Copec',c:'Combustible',d:d},
+if(!st.tx.length&&!window.Android){st.opening=1450000;st.openM=new Date().getFullYear()+'-'+new Date().getMonth();var d=new Date(Date.now()-864e5).toISOString();st.tx=[
+{a:42990,m:'Jumbo',c:'Supermercado',d:d},{a:35000,m:'Copec',c:'Combustible',d:d},
 {a:8990,m:'Netflix',c:'Suscripciones',d:d},{a:5490,m:'Spotify',c:'Suscripciones',d:d},{a:18700,m:'Uber Eats',c:'Comida',d:d},{a:61300,m:'Enel',c:'Cuentas',d:d},{a:2800,m:'Caf\u00e9 Altura',c:'Comida',d:d},{a:3200,m:'Caf\u00e9 Altura',c:'Comida',d:d},{a:2900,m:'Caf\u00e9 Altura',c:'Comida',d:d}]}
-st.budget=st.budget||JSON.parse(JSON.stringify(BUDGET));st.subs=st.subs||{Combustible:['Bencina','Peajes','Mantenci\u00f3n'],Supermercado:['Alimentos','Limpieza'],Comida:['Restaurantes','Delivery']};st.kw=st.kw||{};st.learnS=st.learnS||{};st.car2=st.car2||{km:12000,items:{permiso:{d:'',a:0},revision:{d:'',a:0},soap:{d:'',a:0},seguro:{d:'',a:0}}};st.debts=st.debts||[];st.group=st.group||{m:[],e:[]};st.wish=st.wish||[];st.pin=st.pin||'';st.car.type=st.car.type||'Sed\u00e1n';st.car.fuel=st.car.fuel||'Bencina 93';st.done=st.done||{};var locked=!!st.pin,bkText='';
+st.car=st.car||{kmpl:11,price:1280};st.fuel=st.fuel||[];st.budget=st.budget||JSON.parse(JSON.stringify(BUDGET));st.subs=st.subs||{Combustible:['Bencina','Peajes','Mantenci\u00f3n'],Supermercado:['Alimentos','Limpieza'],Comida:['Restaurantes','Delivery']};st.kw=st.kw||{};st.learnS=st.learnS||{};st.car2=st.car2||{km:12000,items:{permiso:{d:'',a:0},revision:{d:'',a:0},soap:{d:'',a:0},seguro:{d:'',a:0}}};st.debts=st.debts||[];st.group=st.group||{m:[],e:[]};st.wish=st.wish||[];st.pin=st.pin||'';st.car.type=st.car.type||'Sed\u00e1n';st.car.fuel=st.car.fuel||'Bencina 93';st.done=st.done||{};var locked=!!st.pin,bkText='';
 function newC2(){return {km:12000,items:{permiso:{d:'',a:0},revision:{d:'',a:0},soap:{d:'',a:0},seguro:{d:'',a:0}}}}
 function useCar(i){st.cur=i;st.car=st.cars[i];st.fuel=st.car.f;st.car2=st.car.c2}
 if(!st.cars){st.cars=[Object.assign({},st.car,{name:'Nissan Murano 2006 (3.5)',type:'SUV / crossover',fuel:'Bencina 95',engine:3.5,year:2006,kmpl:7.5,f:st.fuel||[],c2:st.car2}),{name:'Daihatsu 1996 (1.3)',type:'Citycar / compacto',fuel:'Bencina 93',engine:1.3,year:1996,kmpl:12,price:st.car.price,f:[],c2:newC2()}];st.cur=0}
 st.cars.forEach(function(v){v.c2=v.c2||newC2();v.f=v.f||[]});useCar(st.cur||0);
+if(window.Android&&st.tx.length&&st.tx[0].m==='Sueldo'&&st.tx[0].a===1450000&&!st.cleaned){st.tx=[];st.alerts=[];st.goals.forEach(function(g){if(g.n==='Fondo de emergencia'&&g.s===140000)g.s=0});st.cleaned=1}
 st.learn=st.learn||{};st.alerts=st.alerts||[];
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st,function(k,v){return (this===st&&(k==='car'||k==='fuel'||k==='car2'))?undefined:v}))}catch(e){}}
 function cat(m){var l=(st.learn||{})[m.toLowerCase()];if(l)return l;var lo=m.toLowerCase();for(var c in st.kw){if(st.budget[c]!==undefined&&st.kw[c].toLowerCase().split(',').some(function(w){w=w.trim();return w&&lo.indexOf(w)>-1}))return c}
  for(var k in CATS)if(CATS[k].test(m))return st.budget[k]!==undefined?k:'Otros';return 'Otros'}
+function mkey(){var n=new Date();return n.getFullYear()+'-'+n.getMonth()}
 function inMonth(x){var n=new Date(),t=new Date(x.d);return t.getMonth()===n.getMonth()&&t.getFullYear()===n.getFullYear()}
 function today(){var d=new Date(),dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),dl=dim-d.getDate()+1,k=d.toDateString(),tb=total(st.budget),ts=total(spent()),
  sh=st.tx.filter(function(x){return !x.inc&&new Date(x.d).toDateString()===k}).reduce(function(a,x){return a+x.a},0),dia=Math.max(0,(tb-(ts-sh))/dl);return {dia:dia,sh:sh,rem:dia-sh}}
@@ -114,13 +134,13 @@ function suggest(){var n=new Date(),fr=Math.max(.25,n.getDate()/new Date(n.getFu
  st.sugMsg=cnt?'Listo: ajust\u00e9 '+cnt+' presupuestos con '+keys.length+' mes(es) de datos. Revisa y cambia los que quieras.':'A\u00fan no hay gastos para calcular.'}
 var TYPES={'Citycar / compacto':15,'Sed\u00e1n':13,'SUV / crossover':10,'Camioneta / pickup':8.5,'Furg\u00f3n / van':8,'Moto':30,'H\u00edbrido':20,'El\u00e9ctrico':6},FUELS=['Bencina 93','Bencina 95','Bencina 97','Di\u00e9sel','El\u00e9ctrico'];
 function realOf(v){var f=v.f;if(f.length<2)return null;var km=f[f.length-1].odo-f[0].odo,l=0;for(var i=1;i<f.length;i++)l+=f[i].l;return km>0&&l>0?km/l:null}
-function vehPicker(){var c=st.cars.map(function(v){var u=realOf(v)||v.kmpl;return {n:v.name||'Veh\u00edculo',u:u,c:100/u*v.price,real:!!realOf(v)}}),mx=Math.max.apply(0,c.map(function(x){return x.c})),mn=Math.min.apply(0,c.map(function(x){return x.c}));
+function vehPicker(){var c=st.cars.map(function(v){var u=realOf(v)||v.kmpl||1;return {n:v.name||'Veh\u00edculo',u:u,c:100/u*v.price,real:!!realOf(v)}}),mx=Math.max.apply(0,c.map(function(x){return x.c})),mn=Math.min.apply(0,c.map(function(x){return x.c}));
  return '<h2>Mis veh\u00edculos</h2><div class="card"><select id="vsel" aria-label="Veh\u00edculo activo" style="width:100%;font-size:1rem;padding:10px">'+st.cars.map(function(v,i){return '<option value="'+i+'"'+(i===st.cur?' selected':'')+'>'+(v.name||'Veh\u00edculo '+(i+1))+'</option>'}).join('')+'</select>'+
  c.map(function(x){return '<div class="row" style="margin-top:8px"><span>'+x.n+'</span><span class="mute">'+x.u.toFixed(1)+' km/L'+(x.real?' (real)':'')+', '+fmt(x.c)+' por 100 km</span></div>'}).join('')+
  (c.length>1&&mn>0?'<div class="tip">El que m\u00e1s gasta cuesta '+(mx/mn).toFixed(1)+' veces m\u00e1s por kil\u00f3metro que el m\u00e1s econ\u00f3mico. Para trayectos cortos y solos, usa el m\u00e1s eficiente.</div>':'')+
  '<div class="grid2" style="margin-top:10px"><button class="btn ghost" id="addveh">Agregar otro</button>'+(st.cars.length>1?'<button class="btn ghost" id="delveh">Quitar este</button>':'')+'</div></div>'}
 function ageTip(){var y=st.car.year,e=st.car.engine,a=y?new Date().getFullYear()-y:0,t='';if(a>=15)t+='<div class="tip">Este veh\u00edculo tiene '+a+' a\u00f1os. Si no tiene la mantenci\u00f3n al d\u00eda, gasta m\u00e1s: revisa buj\u00edas, filtro de aire y presi\u00f3n de los neum\u00e1ticos.</div>';if(e>=3)t+='<div class="tip">Un motor de '+e+' L consume mucho en ciudad con arranques y frenadas. Acelera suave y usa el aire acondicionado con moderaci\u00f3n. Revisa en el manual el octanaje recomendado.</div>';return t}
-function kmplUse(){return kmplReal()||st.car.kmpl}
+function kmplUse(){return kmplReal()||st.car.kmpl||1}
 function compare(){var pr=st.car.price,rows=Object.keys(TYPES).filter(function(k){return k!=='El\u00e9ctrico'}).map(function(k){return [k,TYPES[k],100/TYPES[k]*pr]}).sort(function(a,b){return a[2]-b[2]});
  return '<h2>\u00bfCu\u00e1nto gasta cada tipo?</h2><div class="card"><div class="mute" style="margin-bottom:6px">Referencias aproximadas con el precio de tu combustible. Tu auto real var\u00eda con el motor, el peso y c\u00f3mo manejas.</div>'+rows.map(function(r){return '<div class="row'+(r[0]===st.car.type?'" style="font-weight:700':'')+'"><span>'+r[0]+' ('+r[1]+' km/L)</span><span>'+fmt(r[2])+' por 100 km</span></div>'}).join('')+'</div>'}
 var NAMES={permiso:'Permiso de circulaci\u00f3n',revision:'Revisi\u00f3n t\u00e9cnica',soap:'Seguro obligatorio (SOAP)',seguro:'Seguro del auto'};
@@ -168,7 +188,8 @@ function parse(t){
  var m=mm?mm[1].replace(/^[A-Za-z]{2,10}\*/,'').replace(/\s+CL$/,'').trim():(inc?'Abono':'Comercio');
  return {a:a,m:m,c:inc?'Ingreso':cat(m),d:new Date().toISOString(),inc:inc?1:0}}
 function alertUp(t,x){st.alerts.unshift({t:t,x:x,d:Date.now()});st.alerts=st.alerts.slice(0,15);if(window.Android&&Android.alertar)Android.alertar(t,x)}
-function addTx(p){
+function addTx(p,auto){
+ if(auto&&st.tx.some(function(x){return x.a===p.a&&!!x.inc===!!p.inc&&Math.abs(new Date(x.d)-new Date(p.d))<300000}))return;
  p.s=st.learnS[p.m.toLowerCase()]||(p.c==='Combustible'&&/copec|shell|petrobras|enex/i.test(p.m)?'Bencina':'');
  var before=spent()[p.c]||0,lim=st.budget[p.c],after=before+p.a;
  var prev=st.tx.filter(function(x){return !x.inc&&x.m.toLowerCase()===p.m.toLowerCase()}).pop();
@@ -186,14 +207,14 @@ var trk={on:false,pts:[],dist:0,t0:0,sp:[],id:null,sim:null};
 var lr=0;function soft(){var n=Date.now();if(st.tab==='car'&&n-lr>2000){lr=n;render()}}
 function hav(a,b){var R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;
  var x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x))}
-function addPt(la,lo,v){var nw=Date.now();if(trk.lt&&nw-trk.lt<3000&&!trk.sim)return;trk.lt=nw;var p=[la,lo];var L=trk.pts[trk.pts.length-1];if(L){var dd=hav(L,p);if(dd<0.005)return;trk.dist+=dd}
+function addPt(la,lo,v){var nw=Date.now();if(trk.lt&&nw-trk.lt<3000&&!trk.sim)return;trk.lt=nw;var p=[la,lo];var L=trk.pts[trk.pts.length-1];if(L){var dd=hav(L,p);if(dd<0.005)return;trk.dist+=dd;if(v==null&&trk.pt)v=dd/((nw-trk.pt)/36e5)}trk.pt=nw;
  trk.pts.push(p);if(v!=null)trk.sp.push(v);if(st.tab==='car')drawTrip()}
 function startTrk(sim){trk={on:true,pts:[],dist:0,t0:Date.now(),sp:[],id:null,sim:null};
  if(sim||!navigator.geolocation){var la=-34.98,lo=-71.24,h=0,i=0;
   trk.sim=setInterval(function(){i++;h+=(Math.random()-.4)*.5;var v=40+Math.random()*60;
    la+=Math.cos(h)*v/3600*.15/111;lo+=Math.sin(h)*v/3600*.15/91;addPt(la,lo,v);render()},700)}
  else{trk.id=navigator.geolocation.watchPosition(function(p){addPt(p.coords.latitude,p.coords.longitude,p.coords.speed!=null?p.coords.speed*3.6:null);soft()},
-  function(){alert('No pude acceder al GPS. Activa el permiso de ubicaci\u00f3n o prueba el modo demo.');trk.on=false;render()},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
+  function(){trk.err='No pude acceder al GPS. Activa el permiso de ubicaci\u00f3n o prueba el modo demo.';trk.on=false;render()},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
  render()}
 function stopTrk(){if(trk.id!=null)navigator.geolocation.clearWatch(trk.id);clearInterval(trk.sim);trk.on=false;render()}
 function drawTrip(){var el=$('#map');if(!el||trk.pts.length<2)return;
@@ -208,12 +229,14 @@ function kmplReal(){var f=st.fuel;if(f.length<2)return null;var km=f[f.length-1]
 
 /* vistas */
 function home(){
- var sp=spent(),ts=total(sp),inc=income(),left=inc-ts,tb=total(st.budget),ru=roundup();
+ var sp=spent(),ts=total(sp),inc=income()+(st.opening||0),left=inc-ts,tb=total(st.budget),ru=Math.max(0,roundup()-(st.ruUsed||0));
  var subs=st.tx.filter(function(x){return x.c==='Suscripciones'&&inMonth(x)}).reduce(function(s,x){return s+x.a},0);
  var top=Object.keys(sp).sort(function(a,b){return sp[b]-sp[a]})[0];
  var dn=new Date(),fm=dn.getDate()/new Date(dn.getFullYear(),dn.getMonth()+1,0).getDate(),fb=Math.min(1,ts/tb);
  var pt=function(f){return (130-110*Math.cos(Math.PI*f)).toFixed(1)+','+(130-110*Math.sin(Math.PI*f)).toFixed(1)},tk=pt(fm).split(','),arc='M20 130A110 110 0 0 1 240 130';
- var h='<div class="hero"><svg class="dial" viewBox="0 0 260 150" role="img" aria-label="Presupuesto usado frente al avance del mes"><path d="'+arc+'" pathLength="100" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14" stroke-linecap="round"/><path d="'+arc+'" pathLength="100" fill="none" stroke="#f0a070" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(fb*100).toFixed(1)+' 100"/><circle cx="'+tk[0]+'" cy="'+tk[1]+'" r="7" fill="#eaf1ec" stroke="#123f43" stroke-width="3"/></svg><div class="dialtxt"><small>Te queda este mes</small><div class="big">'+fmt(left)+'</div></div><p>Llevas el '+Math.round(fb*100)+' % del presupuesto y va el '+Math.round(fm*100)+' % del mes. '+(fb<=fm?'Vas al día.':'Vas adelantado: baja el ritmo.')+'</p></div>';
+ var h='<div class="hero"><svg class="dial" viewBox="0 0 260 150" role="img" aria-label="Presupuesto usado frente al avance del mes"><path d="'+arc+'" pathLength="100" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14" stroke-linecap="round"/><path d="'+arc+'" pathLength="100" fill="none" stroke="#d8b27a" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(fb*100).toFixed(1)+' 100"/><circle cx="'+tk[0]+'" cy="'+tk[1]+'" r="7" fill="#eaf1ec" stroke="#0f3a34" stroke-width="3"/></svg><div class="dialtxt"><small>Te queda este mes</small><div class="big">'+fmt(left)+'</div></div><p>Llevas el '+Math.round(fb*100)+' % del presupuesto y va el '+Math.round(fm*100)+' % del mes. '+(fb<=fm?'Vas al día.':'Vas adelantado: baja el ritmo.')+'</p></div>';
+ var needM=st.opening==null||st.openM!==mkey();
+ if(needM||st.editMoney){h+='<div class="card"><b>'+(st.opening==null?'Bienvenido a Lucas. \u00bfCon cu\u00e1nto dinero empiezas este mes?':needM?'Empieza un mes nuevo. \u00bfCon cu\u00e1nto dinero partes?':'Cambiar mi dinero base')+'</b><div class="mute" style="margin:4px 0">Anota lo que tienes disponible al comenzar. Los ingresos que registres despu\u00e9s se suman y los gastos se descuentan. Puedes cambiarlo cuando quieras.</div><input id="open" type="number" inputmode="numeric" placeholder="Ej: 850000" value="'+(st.opening||'')+'"><button class="btn" id="saveopen">Guardar</button></div>'}else{h+='<button class="btn ghost" id="editmoney" style="margin-bottom:12px">Cambiar mi dinero base ('+fmt(st.opening)+')</button>'}
  var td=today();h+='<div class="card"><div class="row"><div><div class="mute">Hoy puedes gastar</div><div class="big" style="font-size:2.1rem">'+fmt(Math.max(0,td.rem))+'</div></div><span class="pill">Ritmo '+fmt(td.dia)+' al d\u00eda</span></div><div class="mute" style="margin-top:6px">'+(td.rem>=0?'Gastaste hoy '+fmt(td.sh)+'.':'Hoy te pasaste '+fmt(-td.rem)+'; ma\u00f1ana tu ritmo se ajusta.')+'</div></div>';
  if(st.alerts.length){h+='<h2>Alertas</h2>';st.alerts.slice(0,3).forEach(function(a){h+='<div class="tip"><b>'+a.t+'</b><br>'+a.x+'</div>'})}
  h+='<div class="card"><div class="row"><b>Ahorro autom\u00e1tico por redondeo</b><span class="pill">'+fmt(ru)+'</span></div><div class="mute">Cada gasto sube al siguiente mil y la diferencia se aparta para tus metas.</div></div>';
@@ -232,15 +255,15 @@ function moves(){
  var auto=(window.Android&&!Android.hasAccess())?'<div class="card"><b>Lectura autom\u00e1tica</b><div class="mute">Activa el acceso a notificaciones para que Lucas registre tus gastos solo.</div><button class="btn alt" id="acc" style="margin-top:8px">Activar acceso</button></div>':'';
  var h=auto+'<h2>Leer una notificaci\u00f3n</h2><div class="card"><div class="mute">Pega el texto del aviso de tu banco o correo. Lucas detecta monto, comercio y categor\u00eda.</div>'+
  '<textarea id="note" rows="3" placeholder="Compra por $12.500 en LIDER con tarjeta terminada en 1234"></textarea>'+
- '<button class="btn" id="read">Leer y registrar</button><div id="msg" class="mute" style="margin-top:8px"></div></div><h2>Movimientos</h2><div class="mute" style="margin:-4px 0 8px">Si una categor\u00eda est\u00e1 mal, c\u00e1mbiala: Lucas lo recordar\u00e1.</div><div class="card">';
- st.tx.map(function(x,i){return [x,i]}).reverse().forEach(function(r){var x=r[0];var sb=(!x.inc&&(st.subs[x.c]||[]).length)?'<select data-s="'+r[1]+'" aria-label="Subcategor\u00eda"><option value="-">Sin subcategor\u00eda</option>'+st.subs[x.c].map(function(n){return '<option'+(n===x.s?' selected':'')+'>'+n+'</option>'}).join('')+'</select>':'';var sel=x.inc?'<div class="mute">Ingreso</div>':'<select data-i="'+r[1]+'" aria-label="Categor\u00eda de '+x.m+'">'+Object.keys(st.budget).map(function(k){return '<option'+(k===x.c?' selected':'')+'>'+k+'</option>'}).join('')+'</select>';h+='<div class="tx row"><div><b>'+x.m+'</b>'+sel+sb+'</div><span class="'+(x.inc?'pos':'neg')+'">'+(x.inc?'+':'-')+fmt(x.a).replace('-','')+'</span></div>'});
+ '<button class="btn" id="read">Leer y registrar</button><div id="msg" class="mute" style="margin-top:8px"></div></div><h2>Agregar a mano</h2><div class="card"><div class="grid2"><input id="mm" placeholder="Nombre (ej: Sueldo)"><input id="ma" type="number" inputmode="numeric" placeholder="Monto"></div><select id="mt" style="width:100%;padding:10px"><option>Gasto</option><option>Ingreso</option></select><button class="btn" id="addman" style="margin-top:8px">Agregar</button></div><h2>Movimientos</h2><div class="mute" style="margin:-4px 0 8px">Si una categor\u00eda est\u00e1 mal, c\u00e1mbiala: Lucas lo recordar\u00e1.</div><div class="card">';
+ st.tx.map(function(x,i){return [x,i]}).reverse().forEach(function(r){var x=r[0];var sb=(!x.inc&&(st.subs[x.c]||[]).length)?'<select data-s="'+r[1]+'" aria-label="Subcategor\u00eda"><option value="-">Sin subcategor\u00eda</option>'+st.subs[x.c].map(function(n){return '<option'+(n===x.s?' selected':'')+'>'+n+'</option>'}).join('')+'</select>':'';var sel=x.inc?'<div class="mute">Ingreso</div>':'<select data-i="'+r[1]+'" aria-label="Categor\u00eda de '+x.m+'">'+Object.keys(st.budget).map(function(k){return '<option'+(k===x.c?' selected':'')+'>'+k+'</option>'}).join('')+'</select>';h+='<div class="tx row"><div><b>'+x.m+'</b>'+sel+sb+'</div><span class="'+(x.inc?'pos':'neg')+'">'+(x.inc?'+':'-')+fmt(x.a).replace('-','')+'</span><button class="btn ghost" data-tdel="'+r[1]+'" aria-label="Borrar '+x.m+'" style="width:auto;min-height:32px;padding:2px 10px">Borrar</button></div>'});
  return h+'</div>'}
 function car(){
  var ev=st.car.fuel==='El\u00e9ctrico',km=trk.dist,cost=km/kmplUse()*st.car.price,e=eco(),kr=kmplReal();
  var h=vehPicker()+'<h2>Seguimiento del veh\u00edculo</h2><div class="card"><svg class="map" viewBox="0 0 300 210" id="map" role="img" aria-label="Ruta recorrida"></svg>'+
  '<div class="grid2" style="margin:12px 0"><div class="stat"><span class="mute">Distancia</span><b>'+km.toFixed(2)+' km</b></div><div class="stat"><span class="mute">Costo del viaje</span><b>'+fmt(cost)+'</b></div>'+
  '<div class="stat"><span class="mute">'+(ev?'kWh usados':'Litros usados')+'</span><b>'+(km/kmplUse()).toFixed(2)+(ev?' kWh':' L')+'</b></div><div class="stat"><span class="mute">Conducci\u00f3n eficiente</span><b>'+(e==null?'\u2013':e+' %')+'</b></div></div>';
- h+=trk.on?'<button class="btn" id="stop" style="background:var(--warn)">Terminar viaje</button>':'<button class="btn" id="go">Iniciar viaje con GPS</button><button class="btn ghost" id="sim" style="margin-top:8px">Probar con viaje de demo</button>';
+ h+=(trk.err?'<div class="tip">'+trk.err+'</div>':'')+(trk.on?'<button class="btn" id="stop" style="background:var(--warn)">Terminar viaje</button>':'<button class="btn" id="go">Iniciar viaje con GPS</button><button class="btn ghost" id="sim" style="margin-top:8px">Probar con viaje de demo</button>');
  h+='<div class="tip" style="margin-top:12px">'+(e==null?'Entre 50 y 90 km/h tu auto gasta menos. Lucas mide cu\u00e1nto del viaje vas en ese rango.':e>=70?'Buen viaje: mantuviste una velocidad eficiente la mayor parte del trayecto.':'Frenaste o aceleraste mucho. Mantener 50\u201390 km/h constante puede ahorrar hasta 15 % de bencina.')+'</div></div>';
  h+='<h2>Tu veh\u00edculo</h2><div class="card"><label class="mute">Marca y modelo<input id="cname" placeholder="Ej: Suzuki Swift" value="'+(st.car.name||'')+'"></label><div class="grid2"><label class="mute">Motor (litros)<input id="ceng" type="number" step="0.1" value="'+(st.car.engine||'')+'"></label><label class="mute">A\u00f1o<input id="cyear" type="number" value="'+(st.car.year||'')+'"></label></div><div class="grid2" style="margin-top:6px"><label class="mute">Tipo<select id="ctype">'+Object.keys(TYPES).map(function(k){return '<option'+(k===st.car.type?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label><label class="mute">Combustible<select id="cfuel">'+FUELS.map(function(k){return '<option'+(k===st.car.fuel?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label></div><div class="grid2"><label class="mute">Rendimiento ('+(ev?'km/kWh':'km/L')+')<input id="kmpl" type="number" step="0.1" value="'+st.car.kmpl+'"></label><label class="mute">Precio por '+(ev?'kWh':'litro')+' ($)<input id="price" type="number" value="'+st.car.price+'"></label></div><div class="tip">El rendimiento inicial es una referencia para ese tipo de veh\u00edculo. Lucas lo reemplaza por el tuyo real cuando registras dos cargas. Revisa que el precio sea el de tu combustible.</div>'+ageTip()+'<button class="btn ghost" id="savecar">Guardar datos del veh\u00edculo</button></div>';
  h+=compare();
@@ -248,7 +271,7 @@ function car(){
  '<div class="tip" style="margin-top:12px">'+(kr?'Rendimiento real: <b>'+kr.toFixed(1)+' km/L</b>'+(kr<st.car.kmpl?'. Est\u00e1s '+Math.round((1-kr/st.car.kmpl)*100)+' % bajo lo esperado: revisa presi\u00f3n de neum\u00e1ticos y estilo de manejo.':'. Superas lo esperado.'):'Registra al menos dos cargas llenando el estanque para calcular tu rendimiento real.')+'</div></div>';
  h+=carCosts();return h}
 function save2(){
- var ru=roundup(),h=weekly()+'<h2>Metas de ahorro</h2>';
+ var ru=Math.max(0,roundup()-(st.ruUsed||0)),h=weekly()+'<h2>Metas de ahorro</h2>';
  st.goals.forEach(function(g,i){var p=Math.min(100,g.s/g.t*100);h+='<div class="card"><div class="row"><b>'+g.n+'</b><span class="pill">'+Math.round(p)+' %</span></div><div class="bar"><i style="width:'+p+'%"></i></div><div class="mute" style="margin:6px 0">'+fmt(g.s)+' de '+fmt(g.t)+'</div>'+goalNote(g)+'<button class="btn ghost" data-dep="'+i+'">Sumar el redondeo ('+fmt(ru)+')</button></div>'});
  h+=cushion();
  h+='<div class="card"><b>Nueva meta</b><input id="gn" placeholder="Ej: vacaciones"><input id="gt" type="number" placeholder="Monto objetivo"><label class="mute">Fecha objetivo (opcional)<input id="gd" type="date"></label><button class="btn" id="addgoal">Crear meta</button></div>';
@@ -271,6 +294,9 @@ function bind(){
   addTx(p);render();$('#msg').textContent='Registrado: '+p.m+' ('+p.c+') por '+fmt(p.a)});
  on('#acc',function(){Android.openAccess()});
  on('#suggest',function(){suggest();render()});
+ on('#saveopen',function(){st.opening=parseFloat($('#open').value)||0;st.openM=mkey();st.editMoney=false;render()});on('#editmoney',function(){st.editMoney=true;render()});
+ on('#addman',function(){var n=cl($('#mm').value),a=parseFloat($('#ma').value),i=$('#mt').value==='Ingreso';if(n&&a>0){addTx({a:a,m:n,c:i?'Ingreso':cat(n),d:new Date().toISOString(),inc:i?1:0});render()}});
+ document.querySelectorAll('[data-tdel]').forEach(function(b){b.onclick=function(){st.tx.splice(b.dataset.tdel,1);render()}});
  var vs=$('#vsel');if(vs)vs.onchange=function(){useCar(parseInt(vs.value,10));render()};
  on('#addveh',function(){st.cars.push({name:'Nuevo veh\u00edculo',type:'Sed\u00e1n',fuel:'Bencina 93',engine:1.6,year:2015,kmpl:13,price:st.car.price,f:[],c2:newC2()});useCar(st.cars.length-1);render()});
  on('#delveh',function(){if(st.cars.length>1){st.cars.splice(st.cur,1);useCar(0);render()}});
@@ -302,11 +328,13 @@ function bind(){
  on('#savecar',function(){st.car.name=cl($('#cname').value);st.car.engine=parseFloat($('#ceng').value)||0;st.car.year=parseInt($('#cyear').value,10)||0;st.car.kmpl=parseFloat($('#kmpl').value)||11;st.car.price=parseFloat($('#price').value)||1280;render()});
  on('#addfuel',function(){var l=parseFloat($('#fl').value),o=parseFloat($('#fo').value);if(l>0&&o>0){st.fuel.push({l:l,odo:o});render()}});
  on('#addgoal',function(){var n=$('#gn').value.trim(),t=parseFloat($('#gt').value);if(n&&t>0){st.goals.push({n:n,t:t,s:0,by:$('#gd').value});render()}});
- document.querySelectorAll('[data-dep]').forEach(function(b){b.onclick=function(){st.goals[b.dataset.dep].s+=roundup();render()}});
+ document.querySelectorAll('[data-dep]').forEach(function(b){b.onclick=function(){var r=Math.max(0,roundup()-(st.ruUsed||0));st.goals[b.dataset.dep].s+=r;st.ruUsed=(st.ruUsed||0)+r;render()}});
  document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){st.tab=b.dataset.t;window.scrollTo(0,0);render()}})}
-document.addEventListener('visibilitychange',function(){if(document.hidden){if(st.pin)locked=true}else render()});
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(st.pin)locked=true}else{if(window.Android)pullNow();render()}});
 checks();render();
-if(window.Android){setInterval(function(){try{var q=JSON.parse(Android.pull());if(q.length){q.forEach(function(n){var p=parse(n.t);if(p)addTx(p)});render()}}catch(e){}},4000)}
+function pullNow(){try{var q=JSON.parse(Android.pull()),n0=st.tx.length;q.forEach(function(n){var p=parse(n.t);if(p){p.d=new Date(n.ts||Date.now()).toISOString();addTx(p,true)}});if(st.tx.length!==n0)render()}catch(e){}}
+if(window.Android){pullNow();setInterval(pullNow,4000)}
+window.__back=function(){if(st.tab==='cats'){st.tab='home';render();return true}return false};
 })();
 </script>
 </body>

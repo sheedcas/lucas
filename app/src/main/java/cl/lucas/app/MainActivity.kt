@@ -39,6 +39,11 @@ class MainActivity : Activity() {
         @JavascriptInterface fun openAccess() { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
     }
 
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        web.evaluateJavascript("window.__back&&window.__back()") { if (it != "true") super@MainActivity.onBackPressed() }
+    }
+
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, "android.permission.POST_NOTIFICATIONS"), 1)

@@ -1,5 +1,6 @@
 package cl.lucas.app
 
+import android.app.Notification
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import org.json.JSONArray
@@ -12,6 +13,7 @@ class NotifService : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         if (sbn.packageName == packageName) return
+        if (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
         val e = sbn.notification.extras
         val title = e.getCharSequence("android.title")?.toString() ?: ""
         val body = (e.getCharSequence("android.bigText") ?: e.getCharSequence("android.text"))?.toString() ?: ""
@@ -20,7 +22,7 @@ class NotifService : NotificationListenerService() {
         synchronized(NotifService::class.java) {
             val sp = getSharedPreferences("n", 0)
             val q = JSONArray(sp.getString("q", "[]"))
-            q.put(JSONObject().put("p", sbn.packageName).put("t", txt))
+            q.put(JSONObject().put("p", sbn.packageName).put("t", txt).put("ts", sbn.postTime))
             sp.edit().putString("q", q.toString()).apply()
         }
     }
